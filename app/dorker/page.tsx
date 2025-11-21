@@ -9,7 +9,7 @@ export default function Dorker() {
   const [domain, setDomain] = useState("");
   const [dorks, setDorks] = useState(DEFAULT_DORKS);
   const [newDork, setNewDork] = useState("");
-  const [openedDorks, setOpenedDorks] = useState([]);
+  const [openedDorks, setOpenedDorks] = useState<number[]>([]);
 
 
   // load saved dorks on mount
@@ -29,22 +29,22 @@ export default function Dorker() {
     setNewDork("");
   };
 
-  const removeDork = (i) => {
+  const removeDork = (i: number) => {
     setDorks(dorks.filter((_, idx) => idx !== i));
   };
 
   const resetToDefaults = () => setDorks(DEFAULT_DORKS);
 
-  const makeLink = (dork) => {
+  const makeLink = (dork: string) => {
     const text = dork.replace(/{domain}/g, domain || "{domain}");
     const url = "https://www.google.com/search?q=" + encodeURIComponent(text);
     return { text, url };
   };
   
-  const handleOpen = (i, url) => {
+  const handleOpen = (i: number, url: string) => {
     window.open(url, "_blank", "noopener,noreferrer");
   
-    setOpenedDorks(prev =>
+    setOpenedDorks((prev: number[]) =>
       prev.includes(i) ? prev : [...prev, i]
     );
   };
